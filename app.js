@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
             await db.collection('users').doc(currentUser.uid).set({
                 progress: userProgress,
                 lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
-            }, { merge: true });
+            });
         } catch (error) {
             console.error("Error syncing progress:", error);
         }
