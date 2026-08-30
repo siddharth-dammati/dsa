@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figma Style DSA Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Figma Canvas Colors */
+            --bg-canvas: #E5E5E5;
+            --figma-blue: #0D99FF;
+            --figma-blue-hover: #0b80d6;
+            --figma-sidebar: #FFFFFF;
+            --text-dark: #1E1E1E;
+            --text-muted: #808080;
+            --border-light: #E5E5E5;
+            
+            /* Vibrant Brand Colors */
+            --brand-pink: #F24E1E;
+            --brand-purple: #A259FF;
+            --brand-blue: #1ABCFE;
+            --brand-green: #0ACF83;
+            --brand-yellow: #FFC700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            user-select: none; /* Gives it an app-like feel */
+        }
+
+        /* --- 1. The Canvas Environment --- */
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Heavy CSS Grid Background */
+            background-image: 
+                radial-gradient(#d5d5d5 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: center center;
+            position: relative;
+        }
+
+        /* --- 2. Heavy Abstract CSS Graphics (Floating Orbs) --- */
+        .graphic-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+            opacity: 0.8;
+            animation: floatOrb 12s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--brand-purple), var(--brand-pink));
+            top: 10%;
+            left: 15%;
+        }
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--brand-blue), var(--brand-green));
+            bottom: 5%;
+            right: 15%;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, -50px) scale(1.1); }
+        }
+
+        /* --- 3. Figma Floating UI Components --- */
+        .figma-toolbar {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-dark);
+            padding: 8px 16px;
+            border-radius: 12px;
+            display: flex;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 100;
+        }
+        
+        .toolbar-tool {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .toolbar-tool:hover { background: rgba(255,255,255,0.2); }
+        .toolbar-tool.active { background: var(--figma-blue); }
+
+        .figma-properties-panel {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            bottom: 20px;
+            width: 260px;
+            background: var(--figma-sidebar);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            z-index: 100;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .prop-section-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .prop-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .prop-value {
+            background: var(--bg-canvas);
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: var(--text-dark);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* --- 4. Multiplayer Cursors --- */
+        .cursor {
+            position: absolute;
+            z-index: 200;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .cursor svg {
+            width: 18px;
+            height: 18px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .cursor-tag {
+            background: var(--brand-pink);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            width: fit-content;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .cursor-1 { top: 25%; left: 30%; animation: moveCursor1 8s ease-in-out infinite; }
+        .cursor-2 { top: 60%; right: 40%; animation: moveCursor2 10s ease-in-out infinite; }
+        .cursor-2 .cursor-tag { background: var(--brand-purple); }
+        .cursor-2 svg path { fill: var(--brand-purple); }
+
+        @keyframes moveCursor1 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(150px, 80px); }
+        }
+        @keyframes moveCursor2 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-200px, -50px); }
+        }
+
+        /* --- 5. The Artboard (Main Application) --- */
+        .artboard-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        .artboard-label {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .artboard-label::before {
+            content: '#';
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-muted);
+        }
+
+        .artboard {
+            width: 800px;
+            background: #FFFFFF;
+            /* Figma Frame Shadow */
+            box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.06); 
+            border-radius: 4px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .artboard-header {
+            margin-bottom: 40px;
+        }
+
+        .artboard-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .vibrant-pill {
+            display: inline-flex;
+            background: linear-gradient(90deg, var(--brand-purple), var(--brand-pink));
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        /* --- 6. Figma Bounding Box Problem Rows --- */
+        .problem-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .problem-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 20px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        /* The Figma Selection Box Effect */
+        .problem-row:hover {
+            border-color: var(--figma-blue);
+            box-shadow: 0 0 0 1px var(--figma-blue);
+        }
+
+        /* Corner Handles on Hover */
+        .problem-row::before, .problem-row::after,
+        .problem-row .handle-bl, .problem-row .handle-br {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #FFFFFF;
+            border: 1px solid var(--figma-blue);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .problem-row::before { top: -4px; left: -4px; } /* Top Left */
+        .problem-row::after { top: -4px; right: -4px; } /* Top Right */
+        .handle-bl { bottom: -4px; left: -4px; } /* Bottom Left */
+        .handle-br { bottom: -4px; right: -4px; } /* Bottom Right */
+
+        .problem-row:hover::before, 
+        .problem-row:hover::after,
+        .problem-row:hover .handle-bl, 
+        .problem-row:hover .handle-br {
+            opacity: 1;
+        }
+
+        /* Custom Vector Checkbox */
+        .check-circle {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .problem-row.solved .check-circle {
+            background: var(--brand-green);
+            border-color: var(--brand-green);
+        }
+        
+        .problem-row.solved .check-circle::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .p-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .problem-row.solved .p-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .p-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .design-tag {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .tag-blue { background: rgba(26, 188, 254, 0.15); color: #0077A8; }
+        .tag-yellow { background: rgba(255, 199, 0, 0.2); color: #997700; }
+        .tag-pink { background: rgba(242, 78, 30, 0.15); color: #B32D0B; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Heavy Abstract Background Graphics -->
+    <div class="graphic-orb orb-1"></div>
+    <div class="graphic-orb orb-2"></div>
+
+    <!-- Figma Floating Toolbar -->
+    <div class="figma-toolbar">
+        <div class="toolbar-tool active">V</div>
+        <div class="toolbar-tool">#</div>
+        <div class="toolbar-tool">T</div>
+        <div class="toolbar-tool">▱</div>
+    </div>
+
+    <!-- Figma Right Properties Panel -->
+    <div class="figma-properties-panel">
+        <div>
+            <div class="prop-section-title">Design Prep Stats</div>
+            <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
+                <div class="prop-row">
+                    <span>Language</span>
+                    <span class="prop-value">C++</span>
+                </div>
+                <div class="prop-row">
+                    <span>Problems Solved</span>
+                    <span class="prop-value">124</span>
+                </div>
+                <div class="prop-row">
+                    <span>Target Target</span>
+                    <span class="prop-value">May 2027</span>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <div class="prop-section-title">Fill</div>
+            <div style="margin-top: 12px; display: flex; align-items: center; gap: 12px;">
+                <div style="width: 24px; height: 24px; background: var(--brand-pink); border-radius: 4px;"></div>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px;">F24E1E</span>
+                <span class="prop-value" style="margin-left: auto;">100%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Multiplayer Cursor 1 -->
+    <div class="cursor cursor-1">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.65376 21.2339L2.83151 3.59325C2.51888 1.63854 4.88725 0.354162 6.47164 1.61908L20.8931 13.1293C22.4285 14.3547 21.7371 16.8373 19.8242 17.0754L13.7865 17.8267L10.7416 23.3613C9.76182 25.1423 7.02704 24.3164 6.6433 22.3168L5.65376 21.2339Z" fill="#F24E1E" stroke="white" stroke-width="2"/>
+        </svg>
+        <div class="cursor-tag">SDE_Recruiter</div>
+    </div>
+
+    <!-- Multiplayer Cursor 2 -->
+    <div class="cursor cursor-2">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.65376 21.2339L2.83151 3.59325C2.51888 1.63854 4.88725 0.354162 6.47164 1.61908L20.8931 13.1293C22.4285 14.3547 21.7371 16.8373 19.8242 17.0754L13.7865 17.8267L10.7416 23.3613C9.76182 25.1423 7.02704 24.3164 6.6433 22.3168L5.65376 21.2339Z" fill="#A259FF" stroke="white" stroke-width="2"/>
+        </svg>
+        <div class="cursor-tag">Siddharth</div>
+    </div>
+
+    <!-- Main Artboard -->
+    <div class="artboard-wrapper">
+        <div class="artboard-label">SDE-Prep-Board</div>
+        
+        <div class="artboard">
+            <div class="artboard-header">
+                <div class="vibrant-pill">C++ Data Structures ✦</div>
+                <h1>Arrays & Hashing Frame</h1>
+                <p style="color: var(--text-muted);">Select a problem to view properties and auto-layout setup.</p>
+            </div>
+
+            <div class="problem-list">
+                
+                <!-- Solved Row -->
+                <div class="problem-row solved">
+                    <div class="handle-bl"></div><div class="handle-br"></div>
+                    <div class="check-circle"></div>
+                    <div class="p-title">Two Sum</div>
+                    <div class="p-meta">std::unordered_map</div>
+                    <div class="design-tag tag-blue">Easy</div>
+                </div>
+
+                <!-- Unsolved Row (Hover to see Figma selection box) -->
+                <div class="problem-row">
+                    <div class="handle-bl"></div><div class="handle-br"></div>
+                    <div class="check-circle"></div>
+                    <div class="p-title">Longest Consecutive Sequence</div>
+                    <div class="p-meta">std::unordered_set</div>
+                    <div class="design-tag tag-yellow">Medium</div>
+                </div>
+
+                <!-- Unsolved Row -->
+                <div class="problem-row">
+                    <div class="handle-bl"></div><div class="handle-br"></div>
+                    <div class="check-circle"></div>
+                    <div class="p-title">Trapping Rain Water</div>
+                    <div class="p-meta">Two Pointers O(1) space</div>
+                    <div class="design-tag tag-pink">Hard</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple script to toggle solved state on click
+        document.querySelectorAll('.problem-row').forEach(row => {
+            row.addEventListener('click', () => {
+                row.classList.toggle('solved');
+            });
+        });
+    </script>
+</body>
+</html>

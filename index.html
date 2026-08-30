@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-icons">
+                <div class="nav-icon active"><i class="fa-regular fa-folder"></i></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="welcome-text">
+                    Welcome to <span>DSA Tracker</span>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search questions...">
+                        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <div class="notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </div>
+                    <div id="auth-container" style="display: flex; gap: 1rem; align-items: center;">
+                        <button id="google-login-btn" class="btn-primary" style="padding: 0.4rem 1rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fa-brands fa-google"></i> Sign In
+                        </button>
+                        <div id="user-profile" class="profile" style="display: none;">
+                            <img id="user-avatar" src="https://ui-avatars.com/api/?name=User" alt="Profile">
+                            <div class="profile-info">
+                                <div class="name" id="user-name">User</div>
+                                <button id="logout-btn" style="background: none; border: none; color: var(--accent-red); cursor: pointer; font-size: 0.75rem; text-align: left; padding: 0;">Sign Out</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="dashboard-view">
+                <!-- Topics Section -->
+                <section class="topics-section">
+                    <div class="section-header">
+                        <h2>My Topics</h2>
+                    </div>
+                    
+                    <div class="topics-carousel" id="topics-carousel">
+                        <!-- Topic Cards will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Bottom Grid -->
+                <div class="bottom-grid">
+                    <!-- Questions List -->
+                    <div class="questions-container">
+                        <div class="questions-header">
+                            <h3 id="current-topic-title">All Questions</h3>
+                            <a href="#" class="view-all" id="reset-topic-btn">Reset filter</a>
+                        </div>
+                        <div class="table-header">
+                            <div class="col-lesson">Question</div>
+                            <div class="col-teacher">Difficulty</div>
+                            <div class="col-duration">Remarks</div>
+                        </div>
+                        <div class="questions-list" id="questions-list">
+                            <!-- Questions will be injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Right Side Card -->
+                    <div class="overall-progress-card">
+                        <h3>Overall Progress</h3>
+                        <div class="badge-wrapper">
+                            <span class="category-badge">Tracker Stats</span>
+                        </div>
+                        <h2 class="dark-card-title">DSA Mastery<br>Journey</h2>
+                        
+                        <div class="stats-text mt-4">Questions Solved</div>
+                        <div class="stats-big" id="overall-solved-count">0/0</div>
+                        
+                        <div class="progress-bar-bg mt-2">
+                            <div class="progress-bar-fill" id="overall-progress-bar"></div>
+                        </div>
+
+                        <button class="btn-primary full-width mt-4" id="reset-btn">Reset Progress</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic Detail View (Hidden by default) -->
+            <div id="topic-detail-view" style="display: none; flex-direction: column; height: 100%;">
+                <div class="detail-header">
+                    <button class="back-btn" id="back-to-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</button>
+                    <h2 id="detail-topic-title">Topic Name</h2>
+                    <div class="detail-stats">
+                        <span id="detail-topic-count">0/0 Completed</span>
+                    </div>
+                </div>
+                <div class="progress-bar-bg" style="margin-bottom: 1.5rem; height: 8px;">
+                    <div class="progress-bar-fill" id="detail-topic-progress" style="background-color: var(--card-yellow); width: 0%;"></div>
+                </div>
+                <div class="questions-container" style="flex: 1; min-height: 0;">
+                    <div class="table-header">
+                        <div class="col-lesson">Question</div>
+                        <div class="col-teacher">Difficulty</div>
+                        <div class="col-duration">Remarks</div>
+                    </div>
+                    <div class="questions-list" id="detail-questions-list">
+                        <!-- Topic questions will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDK (Compat version for simple vanilla JS setup) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
